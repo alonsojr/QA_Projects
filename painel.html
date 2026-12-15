@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardião Protheus</title>
+<style nonce="__NONCE__">
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #121212; color: #eee; padding: 24px; margin: 0; }
+h1 { margin: 0; font-size: 22px; }
+.oculto { display: none; }
+
+.topo { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c2c; padding-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+.sub { display: block; margin-top: 4px; font-size: 13px; color: #ffb74d; }
+.sub.ok { color: #4caf50; }
+.sub.erro { color: #ff5252; }
+
+button { background: #5865F2; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+button:hover { opacity: 0.92; }
+button.pendente { background: #b26a00; }
+button.ativo { background: #2e7d32; }
+
+.avisos { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.aviso { background: #3b2a00; border: 1px solid #b26a00; color: #ffcc80; padding: 10px 14px; border-radius: 6px; font-size: 13px; }
+
+/* Placar */
+.placar-header { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; margin-bottom: 10px; font-size: 13px; color: #aaa; flex-wrap: wrap; gap: 6px; }
+.placar-header strong { color: #fff; }
+.kpi-aviso { background: #2a2400; border: 1px solid #8a7500; color: #ffe082; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; }
+.grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 6px; }
+.card-kpi { background: #1b1b1e; border: 1px solid #2d2d32; border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.card-kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.card-kpi.hoje::before { background: #4caf50; }
+.card-kpi.semana::before { background: #29b6f6; }
+.card-kpi.mes::before { background: #ab47bc; }
+.kpi-titulo { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa; font-weight: 600; }
+.kpi-valor { font-size: 34px; font-weight: 700; margin: 8px 0 4px 0; color: #fff; }
+.kpi-rodape { font-size: 12px; color: #777; }
+.kpi-id { font-size: 11px; color: #666; margin-bottom: 18px; }
+
+
+/* Visões separadas N1 / N2 / N3 */
+.quadrante-niveis { background: #18181c; border: 1px solid #2b2b30; border-radius: 10px; padding: 14px 16px; margin-top: 16px; margin-bottom: 18px; }
+.quadrante-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quadrante-titulo { font-size: 14px; font-weight: 600; color: #ddd; margin: 0; }
+.quadrante-meta { font-size: 12px; color: #888; }
+.acoes-niveis { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.abas-niveis { display: inline-flex; gap: 6px; background: #141418; padding: 4px; border-radius: 8px; border: 1px solid #2a2a32; }
+.aba-nivel { background: transparent; color: #bbb; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.aba-nivel:hover { color: #fff; background: #222229; }
+.aba-nivel.ativa { background: #5865F2; color: #fff; }
+.btn-sec { background: #26262d; color: #ddd; border: 1px solid #3a3a44; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.btn-sec:hover { background: #30303a; }
+.resumo-faixa { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; background: #1e1e24; border: 1px solid #2c2c35; border-radius: 8px; padding: 10px 12px; font-size: 12px; }
+.resumo-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip-resumo { background: #262630; color: #ddd; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.filtro-resp { background: #15151a; color: #eee; border: 1px solid #383844; border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+.visao-nivel { margin-top: 10px; }
+.visao-nivel table { margin-top: 8px; font-size: 13px; }
+.visao-nivel th, .visao-nivel td { padding: 8px 10px; }
+/* Fila */
+.secao-fila { font-size: 14px; font-weight: 600; color: #ccc; margin: 18px 0 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.toggle { font-size: 12px; font-weight: normal; color: #aaa; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: #18181a; border-radius: 8px; overflow: hidden; }
+th, td { padding: 11px 13px; border-bottom: 1px solid #2a2a2e; text-align: left; vertical-align: top; }
+th { background: #202024; color: #bbb; font-weight: 600; font-size: 13px; }
+tr.idade-atencao { background: #2f2606; border-left: 4px solid #ffb300; }
+tr.idade-critica { background: #351313; border-left: 4px solid #ff5252; }
+tr.descartado { opacity: 0.55; }
+td.idade { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; margin: 0 4px 4px 0; border-radius: 999px; border: 1px solid #888; color: #ccc; white-space: nowrap; }
+.motivo { font-size: 12px; color: #999; font-style: italic; }
+a { color: #64b5f6; font-weight: bold; text-decoration: none; white-space: nowrap; }
+a:hover { text-decoration: underline; }
+.vazio { text-align: center; color: #888; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div>
+    <h1>Guardião Protheus — Movidesk</h1>
+    <small id="st" class="sub" aria-live="polite">Carregando...</small>
+  </div>
+  <button id="btnAlerta" type="button" class="pendente">🔔 Ativar som e notificações</button>
+</header>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<div class="placar-header">
+  <span>🏆 Minha produtividade (Resolvidos + Fechados) — Analista: <strong id="nomeAnalista">...</strong></span>
+  <span id="atualizadoKpi">Sincronizando...</span>
+</div>
+<div id="kpiAviso" class="kpi-aviso oculto"></div>
+
+<div class="grid-kpi">
+  <div class="card-kpi hoje">
+    <span class="kpi-titulo">Concluídos hoje</span>
+    <span id="kpiHoje" class="kpi-valor">0</span>
+    <span class="kpi-rodape">Resolvidos ou fechados hoje</span>
+  </div>
+  <div class="card-kpi semana">
+    <span class="kpi-titulo">Concluídos na semana</span>
+    <span id="kpiSemana" class="kpi-valor">0</span>
+    <span class="kpi-rodape">Desde segunda-feira (00:00)</span>
+  </div>
+  <div class="card-kpi mes">
+    <span class="kpi-titulo">Concluídos no mês</span>
+    <span id="kpiMes" class="kpi-valor">0</span>
+    <span class="kpi-rodape">Acumulado do mês atual</span>
+  </div>
+</div>
+<div id="idAnalista" class="kpi-id"></div>
+
+
+<div class="secao-fila">
+  <span>📡 Radar em tempo real — fila pública do Protheus</span>
+  <span class="toggles">
+    <label class="toggle">
+      A partir de:
+      <select id="selCorteTempo" class="filtro-resp" style="margin-left:4px;">
+        <option value="0">Todos carregados</option>
+        <option value="24">Últimas 24h</option>
+        <option value="72">Últimos 3 dias</option>
+        <option value="168">Últimos 7 dias</option>
+        <option value="360">Últimos 15 dias</option>
+        <option value="720" selected>Últimos 30 dias</option>
+      </select>
+    </label>
+    <label class="toggle"><input type="checkbox" id="chkRotina" checked> Mostrar a rotina — só no painel (<span id="qtdRotina">0</span>)</label>
+    <label class="toggle"><input type="checkbox" id="chkDescartados"> Mostrar também os tickets fora do filtro (<span id="qtdDescartados">0</span>)</label>
+  </span>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Ticket</th>
+      <th scope="col">Status</th>
+      <th scope="col">Tipo</th>
+      <th scope="col">Aberto em</th>
+      <th scope="col">Idade</th>
+      <th scope="col">Urgência</th>
+      <th scope="col">Cliente</th>
+      <th scope="col">Solicitante</th>
+      <th scope="col">Assunto</th>
+      <th scope="col">Link</th>
+    </tr>
+  </thead>
+  <tbody id="tb"></tbody>
+</table>
+
+<section class="quadrante-niveis" aria-label="Visões separadas de backlog N1, N2 e N3">
+  <div class="quadrante-topo">
+    <div>
+      <h2 class="quadrante-titulo">🧩 Visões de Demandas por Nível</h2>
+      <span id="metaNiveis" class="quadrante-meta">Sincronizando N1, N2 e N3...</span>
+    </div>
+    <div class="acoes-niveis">
+      <div id="abasNiveis" class="abas-niveis" role="tablist" aria-label="Selecionar nível"></div>
+      <button id="btnAlternarVisaoNivel" type="button" class="btn-sec">Abrir visão do nível</button>
+    </div>
+  </div>
+  <div id="resumoNivelAtivo" class="resumo-faixa"></div>
+  <div id="painelVisaoNivel" class="visao-nivel oculto">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+      <span id="tituloVisaoNivel" style="font-size:12px; color:#bbb; font-weight:600;"></span>
+      <label style="font-size:12px; color:#aaa;">
+        Responsável:
+        <select id="filtroResponsavelNivel" class="filtro-resp">
+          <option value="__TODOS__">Todos</option>
+        </select>
+      </label>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ticket</th>
+          <th scope="col">Urgência</th>
+          <th scope="col">Aberto em</th>
+          <th scope="col">Assunto</th>
+          <th scope="col">Responsável</th>
+          <th scope="col">Equipe</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Link</th>
+        </tr>
+      </thead>
+      <tbody id="tbVisaoNivel"></tbody>
+    </table>
+  </div>
+</section>
+
+<noscript>Este painel precisa de JavaScript.</noscript>
+
+<script nonce="__NONCE__">
+'use strict';
+(function () {
+  const TITULO = 'Guardião Protheus';
+  const $ = (id) => document.getElementById(id);
+  // Tudo é escrito com textContent (nunca innerHTML): o texto dos tickets não vira HTML.
+  const el = (tag, texto, classe) => {
+    const e = document.createElement(tag);
+    if (texto !== undefined && texto !== null) e.textContent = String(texto);
+    if (classe) e.className = classe;
+    return e;
+  };
+
+  let audioCtx = null;
+  let somAtivo = false;          // só vira true depois do clique em "Ativar som" (regra dos navegadores)
+  let ultimaSeq = null;          // null = ainda não recebi dados (a 1ª leitura não toca bipe)
+  let bootId = null;             // identifica a execução do monitor: muda quando ele reinicia
+  let mostrarDescartados = false;
+  let ultimoDado = null;
+  let corteHorasLocal = 720;
+  let mostrarRotina = true;
+
+  function dentroCorteLocal(t, horas) {
+    if (!horas || horas <= 0) { return true; }
+    const ts = t.criado_ts || t.atualizado_ts;
+    if (!ts) { return true; }
+    const limiteSeg = (Date.now() / 1000) - (horas * 3600);
+    return ts >= limiteSeg;
+  }
+
+  function guardar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) { /* sem armazenamento */ } }
+  function ler(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+
+  // ---- som e notificações -------------------------------------------------------------
+  function tocarBipe() {
+    // Só toca depois do clique em "Ativar som": antes disso o navegador mantém o áudio "suspenso" e os bipes
+    // agendados disparariam todos juntos (e altos) no primeiro clique.
+    if (!somAtivo || !audioCtx || audioCtx.state !== 'running') { return; }
+    try {
+      const t0 = audioCtx.currentTime;
+      [0, 0.25, 0.5].forEach((atraso) => {
+        const osc = audioCtx.createOscillator();
+        const ganho = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, t0 + atraso);
+        ganho.gain.setValueAtTime(0.2, t0 + atraso);
+        ganho.gain.exponentialRampToValueAtTime(0.001, t0 + atraso + 0.2);
+        osc.connect(ganho);
+        ganho.connect(audioCtx.destination);
+        osc.start(t0 + atraso);
+        osc.stop(t0 + atraso + 0.22);
+      });
+    } catch (e) { /* navegador sem áudio */ }
+  }
+
+  const btn = $('btnAlerta');
+  btn.addEventListener('click', async () => {
+    try {
+      if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      if (audioCtx.state === 'suspended') { await audioCtx.resume(); }
+      somAtivo = audioCtx.state === 'running';
+      tocarBipe();
+    } catch (e) { somAtivo = false; }
+    btn.classList.remove('pendente');
+    btn.classList.add('ativo');
+    let permissao = 'unsupported';
+    if ('Notification' in window) {
+      permissao = Notification.permission;
+      if (permissao === 'default') {
+        try { permissao = (await Notification.requestPermission()) || Notification.permission; }
+        catch (e) { permissao = Notification.permission; }
+      }
+    }
+    // O botão só afirma o que de fato está funcionando.
+    if (!somAtivo) {
+      btn.textContent = '🔇 O navegador não liberou o som';
+    } else if (permissao === 'granted') {
+      btn.textContent = '✅ Som e notificações ativos';
+    } else {
+      btn.textContent = '🔊 Som ativo (notificações do navegador desligadas)';
+    }
+  });
+
+  function tratarAlertas(alertas, bootAtual) {
+    if (bootAtual !== undefined && bootAtual !== null) {
+      if (bootId !== null && bootAtual !== bootId) { ultimaSeq = 0; }   // o monitor reiniciou com esta aba aberta
+      bootId = bootAtual;
+    }
+    const maior = alertas.length ? Math.max.apply(null, alertas.map((a) => a.seq)) : 0;
+    if (ultimaSeq === null || maior < ultimaSeq) { ultimaSeq = maior; return; }   // 1ª leitura (ou sequência menor)
+    const novos = alertas.filter((a) => a.seq > ultimaSeq);
+    if (!novos.length) { return; }
+    ultimaSeq = maior;
+    tocarBipe();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const a = novos[novos.length - 1];
+      const extra = novos.length > 1 ? ' (+' + (novos.length - 1) + ')' : '';
+      new Notification('Guardião Protheus — novo ticket' + (novos.length > 1 ? 's' : ''), {
+        body: '#' + a.id + ' — ' + a.cliente + ': ' + a.assunto + extra
+      });
+    }
+  }
+
+  // ---- formatação ---------------------------------------------------------------------
+  function formatarIdade(min) {
+    if (min === null || min === undefined) { return '—'; }
+    if (min < 1) { return 'agora'; }
+    if (min < 60) { return min + ' min'; }
+    if (min < 1440) { return Math.floor(min / 60) + 'h' + String(min % 60).padStart(2, '0'); }
+    return Math.floor(min / 1440) + 'd';
+  }
+
+  function classeIdade(min, sla) {
+    if (min === null || min === undefined || !sla) { return ''; }
+    if (min >= sla.vermelho_min) { return 'idade-critica'; }
+    if (min >= sla.amarelo_min) { return 'idade-atencao'; }
+    return '';
+  }
+
+  function rotuloUrgencia(urgencia, nivel) {
+    const emoji = { alta: '🔴', media: '🟡', baixa: '🟢' }[nivel] || '⚪';
+    return emoji + ' ' + (urgencia || 'Não definida');
+  }
+
+  function pill(grupo) {
+    const p = el('span', grupo.nome, 'pill');
+    if (/^#[0-9a-fA-F]{6}$/.test(grupo.cor || '')) {
+      const r = parseInt(grupo.cor.slice(1, 3), 16);
+      const g = parseInt(grupo.cor.slice(3, 5), 16);
+      const b = parseInt(grupo.cor.slice(5, 7), 16);
+      p.style.color = grupo.cor;
+      p.style.borderColor = grupo.cor;
+      p.style.backgroundColor = 'rgba(' + r + ', ' + g + ', ' + b + ', 0.15)';
+    }
+    return p;
+  }
+
+  function celulaLink(t) {
+    const td = document.createElement('td');
+    if (typeof t.link === 'string' && t.link.startsWith('https://')) {
+      const a = el('a', 'Abrir ↗');
+      a.href = t.link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      td.appendChild(a);
+    }
+    return td;
+  }
+
+  function linhaAviso(texto, classe) {
+    const tr = document.createElement('tr');
+    if (classe === 'divisor') { tr.className = 'divisor'; }
+    const td = el('td', texto, classe === 'divisor' ? '' : classe);
+    td.colSpan = 10;
+    tr.appendChild(td);
+    return tr;
+  }
+
+  function linha(t, sla, descartado) {
+    const tr = document.createElement('tr');
+    tr.className = descartado ? 'descartado' : classeIdade(t.idade_min, sla);
+
+    const tdId = document.createElement('td');
+    tdId.appendChild(el('b', '#' + t.id));
+    tr.appendChild(tdId);
+
+    tr.appendChild(el('td', t.status || '—'));
+
+    const tdTipo = document.createElement('td');
+    if (descartado) {
+      tdTipo.appendChild(el('span', t.motivo || 'Fora do filtro', 'motivo'));
+    } else {
+      (t.grupos || []).forEach((g) => tdTipo.appendChild(pill(g)));
+      if (t.termos && t.termos.length) { tdTipo.title = 'Termos encontrados: ' + t.termos.join(', '); }
+    }
+    tr.appendChild(tdTipo);
+
+    tr.appendChild(el('td', t.data_abertura || ''));
+    tr.appendChild(el('td', formatarIdade(t.idade_min), 'idade'));
+    tr.appendChild(el('td', rotuloUrgencia(t.urgencia, t.urgencia_nivel)));
+    tr.appendChild(el('td', t.cliente || ''));
+    tr.appendChild(el('td', descartado ? '' : (t.solicitante || '')));
+    tr.appendChild(el('td', t.assunto || ''));
+    tr.appendChild(celulaLink(t));
+    return tr;
+  }
+
+  // ---- desenho da tela ----------------------------------------------------------------
+
+  let nivelSelecionado = null;
+  let visaoNivelAberta = false;
+  let responsavelSelecionado = '__TODOS__';
+  let ultimoBacklogNiveis = null;
+
+  $('btnAlternarVisaoNivel').addEventListener('click', () => {
+    visaoNivelAberta = !visaoNivelAberta;
+    $('painelVisaoNivel').classList.toggle('oculto', !visaoNivelAberta);
+    $('btnAlternarVisaoNivel').textContent = visaoNivelAberta ? 'Recolher visão' : 'Abrir visão do nível';
+    if (ultimoBacklogNiveis) { desenharBacklogNiveis(ultimoBacklogNiveis); }
+  });
+
+  $('filtroResponsavelNivel').addEventListener('change', (ev) => {
+    responsavelSelecionado = ev.target.value;
+    if (ultimoBacklogNiveis) { desenharBacklogNiveis(ultimoBacklogNiveis); }
+  });
+
+  function desenharBacklogNiveis(bn) {
+    ultimoBacklogNiveis = bn;
+    const info = bn || {};
+    const niveis = info.niveis || [];
+    $('metaNiveis').textContent = info.erro
+      ? info.erro
+      : (info.atualizado_em ? 'Atualizado às ' + info.atualizado_em : 'Aguardando leitura...');
+
+    if (!niveis.length) {
+      $('abasNiveis').replaceChildren();
+      $('resumoNivelAtivo').textContent = 'Sem níveis configurados no momento.';
+      return;
+    }
+
+    if (!nivelSelecionado || !niveis.some((x) => x.nivel === nivelSelecionado)) {
+      nivelSelecionado = niveis[0].nivel;
+    }
+
+    const abasEl = $('abasNiveis');
+    abasEl.replaceChildren();
+    niveis.forEach((nv) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'aba-nivel' + (nv.nivel === nivelSelecionado ? ' ativa' : '');
+      b.textContent = nv.nivel + ' (' + (nv.total ?? 0) + ')';
+      b.addEventListener('click', () => {
+        nivelSelecionado = nv.nivel;
+        responsavelSelecionado = '__TODOS__';
+        if (!visaoNivelAberta) {
+          visaoNivelAberta = true;
+          $('painelVisaoNivel').classList.remove('oculto');
+          $('btnAlternarVisaoNivel').textContent = 'Recolher visão';
+        }
+        desenharBacklogNiveis(ultimoBacklogNiveis);
+      });
+      abasEl.appendChild(b);
+    });
+
+    const atual = niveis.find((x) => x.nivel === nivelSelecionado) || niveis[0];
+    const resumoEl = $('resumoNivelAtivo');
+    resumoEl.replaceChildren();
+
+    const pillsEsq = el('div', '', 'resumo-pills');
+    pillsEsq.appendChild(el('span', atual.nivel + ': ' + (atual.total ?? 0) + ' em aberto', 'chip-resumo'));
+    pillsEsq.appendChild(el('span', 'Sem responsável: ' + (atual.sem_responsavel ?? 0), 'chip-resumo'));
+    (atual.responsaveis || []).slice(0, 6).forEach((r) => {
+      const rotuloEq = (r.equipe && r.equipe !== 'Sem equipe') ? ' • ' + r.equipe : '';
+      pillsEsq.appendChild(el('span', r.nome + rotuloEq + ' (' + r.qtd + ')', 'chip-resumo'));
+    });
+    resumoEl.appendChild(pillsEsq);
+
+    const hintDir = el('span', 'Clique na aba do nível para alternar a fila', 'quadrante-meta');
+    resumoEl.appendChild(hintDir);
+
+    $('tituloVisaoNivel').textContent = 'Fila ' + atual.nivel + ' — Demandas em aberto, equipes e responsáveis';
+
+    const selResp = $('filtroResponsavelNivel');
+    const nomesResp = Array.from(new Set((atual.demandas || []).map((d) => d.responsavel || 'Sem responsável')));
+    selResp.replaceChildren();
+    const optTodos = document.createElement('option');
+    optTodos.value = '__TODOS__';
+    optTodos.textContent = 'Todos (' + (atual.demandas || []).length + ')';
+    selResp.appendChild(optTodos);
+    nomesResp.forEach((nomeR) => {
+      const opt = document.createElement('option');
+      opt.value = nomeR;
+      opt.textContent = nomeR;
+      if (nomeR === responsavelSelecionado) { opt.selected = true; }
+      selResp.appendChild(opt);
+    });
+
+    const demandasFiltradas = (atual.demandas || []).filter((dem) => {
+      if (responsavelSelecionado === '__TODOS__') { return true; }
+      return (dem.responsavel || 'Sem responsável') === responsavelSelecionado;
+    });
+
+    const tb = $('tbVisaoNivel');
+    tb.replaceChildren();
+    if (!demandasFiltradas.length) {
+      const tr = document.createElement('tr');
+      const td = el('td', 'Nenhuma demanda encontrada nesta visão para o filtro selecionado.', 'vazio');
+      td.colSpan = 8;
+      tr.appendChild(td);
+      tb.appendChild(tr);
+    } else {
+      demandasFiltradas.forEach((dem) => {
+        const tr = document.createElement('tr');
+        tr.appendChild(el('td', '#' + (dem.id || '')));
+        tr.appendChild(el('td', dem.urgencia || 'Não definida'));
+        tr.appendChild(el('td', dem.data_abertura || ''));
+        tr.appendChild(el('td', dem.assunto || ''));
+        tr.appendChild(el('td', dem.responsavel || 'Sem responsável'));
+        tr.appendChild(el('td', dem.equipe || 'Sem equipe'));
+        tr.appendChild(el('td', dem.cliente || ''));
+        tr.appendChild(celulaLink(dem));
+        tb.appendChild(tr);
+      });
+    }
+  }
+
+  function desenhar(d) {
+    const st = $('st');
+    st.textContent = d.status;
+    st.className = 'sub ' + (d.status_ok ? 'ok' : '');
+
+    const avisos = $('avisos');
+    avisos.replaceChildren();
+    (d.avisos || []).forEach((texto) => avisos.appendChild(el('div', '⚠ ' + texto, 'aviso')));
+
+    const m = d.metricas || {};
+    $('nomeAnalista').textContent = m.analista || 'Não definido';
+    $('kpiHoje').textContent = m.hoje === undefined ? 0 : m.hoje;
+    $('kpiSemana').textContent = m.semana === undefined ? 0 : m.semana;
+    $('kpiMes').textContent = m.mes === undefined ? 0 : m.mes;
+    $('atualizadoKpi').textContent = m.atualizado_em ? 'Placar atualizado às ' + m.atualizado_em : 'Calculando o placar...';
+    const alertasKpi = [m.aviso, m.erro].filter(Boolean).map((t) => '⚠ ' + t);
+    const caixa = $('kpiAviso');
+    caixa.textContent = alertasKpi.join(' ');
+    caixa.classList.toggle('oculto', alertasKpi.length === 0);
+    $('idAnalista').textContent = (m.ids && m.ids.length) ? 'Responsável identificado no Movidesk (id): ' + m.ids.join(', ') : '';
+    desenharBacklogNiveis(d.backlog_niveis);
+
+    const fila = (d.fila || []).filter((t) => dentroCorteLocal(t, corteHorasLocal));
+    const rotina = (d.rotina || []).filter((t) => dentroCorteLocal(t, corteHorasLocal));           // monitores anteriores à v3.2 não enviam esta lista
+    const descartados = (d.descartados || []).filter((t) => dentroCorteLocal(t, corteHorasLocal));
+    $('qtdRotina').textContent = rotina.length;
+    $('qtdDescartados').textContent = descartados.length;
+    // O título conta só os alertas: a rotina não deve fazer a aba "chamar" a atenção.
+    document.title = (fila.length ? '(' + fila.length + ') ' : '') + TITULO;
+
+    const tb = $('tb');
+    tb.replaceChildren();
+    const rotinaVisivel = mostrarRotina ? rotina : [];
+    const haOutrasLinhas = rotinaVisivel.length > 0 || (mostrarDescartados && descartados.length > 0);
+    if (!fila.length) {
+      tb.appendChild(linhaAviso(haOutrasLinhas ? 'Nenhum alerta novo no momento.' : 'Nenhum ticket novo na fila no momento.', 'vazio'));
+    }
+    fila.forEach((t) => tb.appendChild(linha(t, d.sla, 'alerta')));
+    if (rotinaVisivel.length) {
+      tb.appendChild(linhaAviso('Rotina — aparece só no painel, sem alerta no Discord (' + rotinaVisivel.length + ')', 'divisor'));
+      rotinaVisivel.forEach((t) => tb.appendChild(linha(t, d.sla, 'rotina')));
+    }
+    if (mostrarDescartados) { descartados.forEach((t) => tb.appendChild(linha(t, d.sla, 'descartado'))); }
+    tratarAlertas(d.alertas || [], d.boot_id);
+  }
+
+  async function atualizar() {
+    let dados;
+    try {
+      const res = await fetch('/api/dados', { cache: 'no-store' });
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      dados = await res.json();
+    } catch (e) {
+      const st = $('st');
+      st.textContent = 'Reconectando ao monitor local...';
+      st.className = 'sub erro';
+      return;
+    }
+    try {
+      ultimoDado = dados;
+      desenhar(dados);
+    } catch (e) {
+      console.error('Erro ao desenhar o painel', e);
+      const st = $('st');
+      st.textContent = 'Erro ao desenhar o painel (veja o console do navegador).';
+      st.className = 'sub erro';
+    }
+  }
+
+  const chk = $('chkDescartados');
+  mostrarDescartados = ler('mostrarDescartados') === '1';
+  chk.checked = mostrarDescartados;
+  chk.addEventListener('change', () => {
+    mostrarDescartados = chk.checked;
+    guardar('mostrarDescartados', mostrarDescartados ? '1' : '0');
+    if (ultimoDado) { desenhar(ultimoDado); }
+  });
+
+  const selCorte = $('selCorteTempo');
+  const salvoCorte = ler('corteHorasLocal');
+  if (salvoCorte !== null && /^[0-9]+$/.test(salvoCorte)) {
+    corteHorasLocal = parseInt(salvoCorte, 10);
+    selCorte.value = String(corteHorasLocal);
+  }
+  selCorte.addEventListener('change', () => {
+    corteHorasLocal = parseInt(selCorte.value || '0', 10);
+    guardar('corteHorasLocal', String(corteHorasLocal));
+    if (ultimoDado) { desenhar(ultimoDado); }
+  });
+
+  const chkRotina = $('chkRotina');
+  if (chkRotina) {
+    mostrarRotina = ler('mostrarRotina') !== '0';
+    chkRotina.checked = mostrarRotina;
+    chkRotina.addEventListener('change', () => {
+      mostrarRotina = chkRotina.checked;
+      guardar('mostrarRotina', mostrarRotina ? '1' : '0');
+      if (ultimoDado) { desenhar(ultimoDado); }
+    });
+  }
+
+  setInterval(atualizar, 10000);
+  atualizar();
+})();
+</script>
+</body>
+</html>

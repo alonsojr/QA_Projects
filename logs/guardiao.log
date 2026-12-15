@@ -1,0 +1,154 @@
+12/12 12:19:23 [INFO] Webhook do Discord validado.
+12/12 12:19:23 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+12/12 12:19:23 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+12/12 12:19:59 [ERROR] Erro ao processar os tickets
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1094, in executar_ciclo
+    relevantes, rotina, descartados = self._classificar(lista)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+12/12 12:19:59 [ERROR] Erro inesperado no ciclo 'fila'
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1094, in executar_ciclo
+    relevantes, rotina, descartados = self._classificar(lista)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1621, in executar_em_loop
+    espera = executar_ciclo()
+  File "C:\MonitorProtheus\monitor.py", line 1098, in executar_ciclo
+    return self._falha("Erro inesperado ao processar os tickets (veja logs/guardiao.log).", base)
+           ^^^^^^^^^^^
+AttributeError: 'MonitorFila' object has no attribute '_falha'
+12/12 12:21:41 [ERROR] Erro ao processar os tickets
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1094, in executar_ciclo
+    relevantes, rotina, descartados = self._classificar(lista)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+12/12 12:21:41 [ERROR] Erro inesperado no ciclo 'fila'
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1094, in executar_ciclo
+    relevantes, rotina, descartados = self._classificar(lista)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1621, in executar_em_loop
+    espera = executar_ciclo()
+  File "C:\MonitorProtheus\monitor.py", line 1098, in executar_ciclo
+    return self._falha("Erro inesperado ao processar os tickets (veja logs/guardiao.log).", base)
+           ^^^^^^^^^^^
+AttributeError: 'MonitorFila' object has no attribute '_falha'
+12/12 12:23:12 [INFO] Webhook do Discord validado.
+12/12 12:23:12 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+12/12 12:23:12 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+12/12 12:23:52 [INFO] Webhook do Discord validado.
+12/12 12:23:52 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+12/12 12:23:52 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+12/12 12:24:30 [ERROR] Erro inesperado no ciclo 'fila'
+Traceback (most recent call last):
+  File "C:\MonitorProtheus\monitor.py", line 1631, in executar_em_loop
+    espera = executar_ciclo()
+  File "C:\MonitorProtheus\monitor.py", line 1101, in executar_ciclo
+    self.estado.definir_fila(relevantes, descartados, rotina)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Estado.definir_fila() takes 3 positional arguments but 4 were given
+12/12 12:25:50 [INFO] Webhook do Discord validado.
+12/12 12:25:50 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+12/12 12:25:50 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+12/12 12:29:10 [INFO] Webhook do Discord validado.
+12/12 12:29:10 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+12/12 12:29:10 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+12/12 12:40:25 [INFO] Webhook do Discord validado.
+12/12 12:40:25 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+12/12 12:40:26 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+14/12 08:10:04 [INFO] Webhook do Discord validado.
+14/12 08:10:04 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+14/12 08:10:04 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+14/12 10:13:33 [INFO] Alerta enviado ao Discord: #93673
+14/12 13:36:56 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+14/12 13:42:13 [INFO] Webhook do Discord validado.
+14/12 13:42:13 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+14/12 13:42:13 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 08:21:51 [INFO] Webhook do Discord validado.
+15/12 08:21:51 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 08:21:51 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 08:52:20 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+15/12 08:52:34 [WARNING] Não consegui falar com o Movidesk: sem conexão com o servidor. Tentando de novo...
+15/12 08:52:53 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+15/12 09:21:28 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+15/12 09:21:45 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+15/12 09:24:23 [INFO] Webhook do Discord validado.
+15/12 09:24:23 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 09:24:23 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 09:25:12 [INFO] Alerta enviado ao Discord: #93752
+15/12 09:25:13 [INFO] Alerta enviado ao Discord: #93750
+15/12 09:25:14 [INFO] Alerta enviado ao Discord: #93749
+15/12 09:25:15 [INFO] Alerta enviado ao Discord: #93748
+15/12 09:25:16 [INFO] Alerta enviado ao Discord: #93746
+15/12 09:25:17 [INFO] Alerta enviado ao Discord: #93745
+15/12 09:25:17 [INFO] Alerta enviado ao Discord: #93744
+15/12 09:25:18 [INFO] Alerta enviado ao Discord: #93743
+15/12 09:25:19 [INFO] Alerta enviado ao Discord: #93738
+15/12 09:25:20 [INFO] Alerta enviado ao Discord: #93729
+15/12 09:25:21 [INFO] Resumo enviado ao Discord (34 tickets).
+15/12 09:25:22 [INFO] Resumo enviado ao Discord (34 tickets).
+15/12 09:25:23 [INFO] Resumo enviado ao Discord (33 tickets).
+15/12 09:25:24 [INFO] Resumo enviado ao Discord (33 tickets).
+15/12 09:25:25 [INFO] Resumo enviado ao Discord (6 tickets).
+15/12 09:56:08 [INFO] Alerta enviado ao Discord: #93754
+15/12 10:01:12 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: tempo esgotado
+15/12 10:03:09 [INFO] Webhook do Discord validado.
+15/12 10:03:09 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 10:03:09 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 10:03:48 [WARNING] Não consegui falar com o Movidesk: tempo esgotado. Tentando de novo...
+15/12 10:24:27 [INFO] Guardião encerrado.
+15/12 10:24:47 [INFO] Webhook do Discord validado.
+15/12 10:24:47 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 10:24:47 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 10:25:04 [INFO] Alerta enviado ao Discord: #93759
+15/12 10:29:07 [INFO] Webhook do Discord validado.
+15/12 10:29:07 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 10:29:07 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 10:29:13 [INFO] Alerta enviado ao Discord: #93763
+15/12 10:32:21 [INFO] Alerta enviado ao Discord: #93766
+15/12 10:32:22 [INFO] Alerta enviado ao Discord: #93765
+15/12 10:38:36 [INFO] Alerta enviado ao Discord: #93768
+15/12 10:47:55 [INFO] Alerta enviado ao Discord: #93769
+15/12 11:07:02 [INFO] Alerta enviado ao Discord: #93774
+15/12 11:07:03 [INFO] Alerta enviado ao Discord: #93772
+15/12 11:30:37 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: tempo esgotado
+15/12 11:38:42 [INFO] Alerta enviado ao Discord: #93776
+15/12 11:42:01 [INFO] Alerta enviado ao Discord: #93777
+15/12 11:45:31 [INFO] Alerta enviado ao Discord: #93778
+15/12 11:49:21 [INFO] Guardião encerrado.
+15/12 11:50:15 [INFO] Webhook do Discord validado.
+15/12 11:50:15 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 11:50:15 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 11:53:31 [INFO] Alerta enviado ao Discord: #93780
+15/12 11:59:52 [INFO] Alerta enviado ao Discord: #93781
+15/12 12:12:34 [WARNING] Não consegui falar com o Movidesk: sem conexão com o servidor. Tentando de novo...
+15/12 12:12:34 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+15/12 12:18:42 [INFO] Alerta enviado ao Discord: #93782
+15/12 12:31:17 [INFO] Alerta enviado ao Discord: #93784
+15/12 12:40:55 [WARNING] Placar não atualizado: Não consegui falar com o Movidesk: sem conexão com o servidor
+15/12 12:58:00 [INFO] Alerta enviado ao Discord: #93786
+15/12 13:13:30 [INFO] Alerta enviado ao Discord: #93787
+15/12 14:06:12 [INFO] Alerta enviado ao Discord: #93790
+15/12 14:09:19 [INFO] Alerta enviado ao Discord: #93791
+15/12 14:14:18 [INFO] Guardião encerrado.
+15/12 14:14:25 [INFO] Webhook do Discord validado.
+15/12 14:14:25 [INFO] Discord no modo 'completo' (inclui cliente, solicitante e trecho do relato; use 'reduzido' no config.json para enviar menos).
+15/12 14:14:25 [INFO] GUARDIÃO PROTHEUS v3.0 NO AR! Painel local: http://127.0.0.1:5000 (Ctrl+C para encerrar)
+15/12 14:14:31 [INFO] Alerta enviado ao Discord: #93649
+15/12 14:48:48 [INFO] Alerta enviado ao Discord: #93796
+15/12 14:51:55 [INFO] Alerta enviado ao Discord: #93794
+15/12 15:23:01 [INFO] Alerta enviado ao Discord: #93802
+15/12 16:47:33 [INFO] Alerta enviado ao Discord: #93814
+15/12 18:03:25 [INFO] Alerta enviado ao Discord: #93835
